@@ -2,7 +2,7 @@
 window.onload = function () {
   let music = document.getElementById("bg-music");
   if (music) {
-    music.volume = 0.3; // ลดความดังเหลือ 30%
+    music.volume = 0.3; // 30%
   }
 };
 
@@ -11,6 +11,15 @@ function startSurprise() {
   document.getElementById("main").classList.remove("hidden");
 
   releaseBalloons();
+
+  // ให้เพลงเล่นจริง ๆ หลังจากผู้ใช้กดปุ่ม
+  let music = document.getElementById("bg-music");
+  if (music) {
+    music.muted = false; // เอา mute ออก
+    music.play().catch(err => {
+      console.log("Autoplay ถูกบล็อก:", err);
+    });
+  }
 }
 
 // ฟังก์ชันปล่อยลูกโป่ง
